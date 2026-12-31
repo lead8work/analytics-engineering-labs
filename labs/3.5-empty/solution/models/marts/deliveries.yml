@@ -1,0 +1,8 @@
+models:
+  - name: fct_deliveries
+    description: One row per delivered order
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: courier
+        data_tests: [not_null]
