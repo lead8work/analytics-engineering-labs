@@ -1,4 +1,4 @@
--- Run once in a Snowflake worksheet (lesson 1.3). Three jobs, three roles: load, build, read.
+-- Run this file first: open it in Snowflake and choose Run all (lesson 0.2). Lesson 1.3 explains every line.
 use role accountadmin;
 
 -- a small computer for dbt, and a brake on its cost
