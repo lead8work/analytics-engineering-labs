@@ -3,21 +3,11 @@ cd; cp -r "$GITHUB_WORKSPACE" nb; cd nb; rm -rf .git windows-test; export PATH="
 part(){ printf '    %s:\n      type: snowflake\n      account: myorg-myaccount\n      user: BIKES_DBT\n      role: BIKES_BUILDER\n      warehouse: DBT_WH\n      database: NORTHWIND_BIKES\n      schema: %s\n      private_key_path: C:/Users/you/.dbt/dbt_key.p8\n' $1 $2; }
 { printf 'northwind_bikes:\n  target: dev\n  outputs:\n'; part dev dbt_student; part prod analytics; } > ~/.dbt/profiles.yml
 t(){ echo "\$ $*"; "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; echo "  [exit ${PIPESTATUS[0]}]"; }
-{ printf '{{ config(transient=false) }}
-
-'; cat models/marts/fct_orders.sql; } > ../f.sql; cp ../f.sql models/marts/fct_orders.sql
-cat > models/marts/rpt_sales_live.sql <<'X'
-{{ config(
-    materialized='dynamic_table',
-    target_lag='5 minutes',
-    snowflake_warehouse='dbt_wh'
-) }}
-
-select
-    o.ordered_on,
-    count(*) as orders
-from {{ ref('stg_orders') }} as o
-group by 1
-X
+cp dbt_project.yml ../p.yml; cp models/marts/marts.yml ../m.yml
+sed 's/marts:/mart:/' ../p.yml > dbt_project.yml
 t dbt parse
-t dbt compile --select rpt_sales_live fct_orders
+sed 's/+materialized: table}/+materialized: table, +tags: daily}/' ../p.yml > dbt_project.yml
+{ printf "{{ config(tags='sales') }}\n\n"; cat models/marts/rpt_sales_by_month.sql; } > ../r.sql; cp ../r.sql models/marts/rpt_sales_by_month.sql
+t dbt ls --select rpt_sales_by_month --output json --output-keys tags
+{ cat ../m.yml; printf '  - name: rpt_sales_by_month\n    config:\n      +materialized: view\n'; } > models/marts/marts.yml
+t dbt parse
