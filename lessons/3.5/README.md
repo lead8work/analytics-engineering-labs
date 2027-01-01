@@ -116,4 +116,4 @@ On 1.11, the version the exam asks about, dbt seed refuses --empty. On dbt 2, it
 
 ## Your turn
 
-Open [the lab](../labs/3.5-empty/README.md).
+Open [the lab](../../labs/3.5-empty/README.md).
