@@ -1,0 +1,11 @@
+name: Windows lesson
+on: {push: {branches: [windows-test], paths: [windows-test/lesson.sh]}}
+permissions: {contents: read}
+jobs:
+  lesson:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - {name: dbt, shell: powershell, run: "irm https://public.cdn.getdbt.com/fs/install/install.ps1 | iex"}
+      - {name: Look, shell: bash, run: bash windows-test/lesson.sh}

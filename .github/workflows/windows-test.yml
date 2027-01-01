@@ -1,5 +1,5 @@
 name: Windows test
-on: {push: {branches: [windows-test]}, workflow_dispatch: {}}
+on: {push: {branches: [windows-test], paths: [windows-test/look.mjs, windows-test/commands.sh, windows-test/settings.json]}, workflow_dispatch: {}}
 permissions: {contents: read}
 env: {DBT_SEND_ANONYMOUS_USAGE_STATS: "false", PYTHONUTF8: "1"}
 jobs:
