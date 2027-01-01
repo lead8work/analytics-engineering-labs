@@ -12,3 +12,10 @@ jobs:
       - {name: uv for lesson 1.8, shell: powershell, run: "$env:UV_NO_MODIFY_PATH=1; irm https://astral.sh/uv/install.ps1 | iex; Move-Item $env:USERPROFILE\\.local\\bin\\uv*.exe C:\\Windows\\; Remove-Item -Recurse -Force $env:USERPROFILE\\.local\\bin"}
       - {name: Look at the real windows, shell: bash, run: node windows-test/look.mjs}
       - {if: always(), uses: actions/upload-artifact@v4, with: {name: pictures, path: windows-test/out, retention-days: 3}}
+  key:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - {name: dbt, shell: powershell, run: "irm https://public.cdn.getdbt.com/fs/install/install.ps1 | iex"}
+      - {name: Look at the key address, shell: bash, run: bash windows-test/commands.sh}
