@@ -1,6 +1,18 @@
-# The commands of one lesson in Git Bash on Windows. GitHub is played by a folder on this computer, because nothing here may sign in.
-cd; git config --global user.name "Sam Rider"; git config --global user.email sam@example.com; git init -q --bare hub.git -b main; git clone -q hub.git northwind_bikes 2>/dev/null; cp -r "$GITHUB_WORKSPACE"/{models,seeds,dbt_project.yml} northwind_bikes; cd northwind_bikes; git switch -q -c main 2>/dev/null; git add . 2>/dev/null; git commit -qm first; git push -q -u origin main
-mkdir -p ~/.dbt; touch ~/.dbt/profiles.yml ~/.dbt/dbt_key.p8; export PATH="$HOME/.local/bin:$PATH"
-t(){ echo "\$ $*"; "$@" 2>&1 | grep -v "LF will be"; echo "  [exit ${PIPESTATUS[0]}]"; }
-t which dbt; t ls ~/.dbt; F=models/marts/rpt_sales_by_product.sql; ls $F; echo "-- changed" >> $F
-t git status; t git switch -c shipped_products; t git commit -am "Count shipped products only"; t git push -u origin shipped_products; t git status
+# The commands of lesson 2.1 in Git Bash on Windows, with a made-up login. Nothing here signs in.
+cd; cp -r "$GITHUB_WORKSPACE" nb; cd nb; rm -rf .git windows-test; export PATH="$HOME/.local/bin:$PATH" DBT_SEND_ANONYMOUS_USAGE_STATS=false; mkdir -p ~/.dbt; touch ~/.dbt/dbt_key.p8
+part(){ printf '    %s:\n      type: snowflake\n      account: myorg-myaccount\n      user: BIKES_DBT\n      role: BIKES_BUILDER\n      warehouse: DBT_WH\n      database: NORTHWIND_BIKES\n      schema: %s\n      private_key_path: C:/Users/you/.dbt/dbt_key.p8\n' $1 $2; }
+{ printf 'northwind_bikes:\n  target: dev\n  outputs:\n'; part dev dbt_student; part prod analytics; } > ~/.dbt/profiles.yml
+t(){ echo "\$ $*"; "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; echo "  [exit ${PIPESTATUS[0]}]"; }
+F=models/marts/fct_orders.sql
+t dbt ls --select +fct_orders --resource-type model
+sed -i "s/{{ ref('stg_orders') }}/northwind_bikes.dbt_student.stg_orders/" $F
+t dbt ls --select +fct_orders --resource-type model
+t dbt compile --target prod --select fct_orders
+t find target/compiled -name fct_orders.sql
+t grep -E "from|join" $(find target/compiled -name fct_orders.sql)
+t grep -rn "northwind_bikes\." models
+sed -i "s/northwind_bikes.dbt_student.stg_orders/{{ ref('stg_orders') }}/" $F
+t dbt compile --target prod --select fct_orders
+t grep -E "from|join" $(find target/compiled -name fct_orders.sql)
+sed -i "s/'raw', 'orders'/'raw', 'order'/" models/staging/stg_orders.sql
+t dbt parse
