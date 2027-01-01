@@ -10,6 +10,7 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 
 ## Code by lesson
 
+- [Lesson 1.1: Set up VS Code for dbt](lessons/1.1/README.md)
 - [Lesson 3.5: Check your code with no rows](lessons/3.5/README.md), with [a lab](labs/3.5-empty/README.md)
 
 Unofficial. Not made or approved by dbt Labs or Snowflake.
