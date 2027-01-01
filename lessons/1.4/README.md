@@ -16,7 +16,7 @@ $ chmod 600 dbt_key.p8
 $ grep -v KEY dbt_key.pub | tr -d '\n'; echo
 ```
 
-The .dbt folder is outside the project, so the key can't end up in Git. These commands are for Mac and Linux. On Windows, run them in Git Bash.
+The .dbt folder is outside the project, so the key can't end up in Git. On Windows, run these commands in Git Bash (lesson 1.1), not in PowerShell.
 
 ## A user that has no password
 
@@ -61,7 +61,7 @@ northwind_bikes:
       private_key_path: /full/path/to/.dbt/dbt_key.p8
 ```
 
-Use your own account, and the full path to your own key. The first line must match the profile name in dbt_project.yml.
+Use your own account, and the full path to your own key. On Windows, write that path with C:/ at the front (C:/Users/you/.dbt/dbt_key.p8), not with /c/, or dbt can't find the key. The first line must match the profile name in dbt_project.yml.
 
 ## Test the connection first
 

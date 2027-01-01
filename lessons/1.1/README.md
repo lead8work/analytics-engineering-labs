@@ -49,17 +49,49 @@ bottom bar: dbt
 
 Click Manage, then Trust, for a project you know. When the bottom bar shows dbt, the plugin is awake.
 
-## Ask the terminal too
+## On Windows: get Git Bash
+
+```text
+https://git-scm.com/install/windows
+
+Click here to download
+```
+
+Only for Windows: git-scm.com/install/windows. Git Bash comes with Git. Close VS Code and open it again after the install.
+
+## On Windows: use it in VS Code
+
+```text
+Control + Shift + P
+
+Terminal: Select Default Profile
+
+Git Bash
+```
+
+Ctrl+Shift+P, then Terminal: Select Default Profile, then Git Bash. An open terminal doesn't change, so open a new one.
+
+## On Windows: tell Git Bash where dbt is
 
 ```text
 $ dbt --version
-dbt 2.0.20
 
-$ which -a dbt
-(your home folder)/.local/bin/dbt
+$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+$ source ~/.bashrc
+
+$ dbt --version
 ```
 
-Use a new terminal. On Windows the second command is: where dbt. Two lines mean two programs called dbt.
+Only for Windows, and only once. The plugin tells PowerShell where dbt is, but not Git Bash. Next time, Git Bash may say that it makes a file called .bash_profile for you. That is fine.
+
+## Ask the terminal too
+
+```text
+
+```
+
+Use a new terminal. On Windows, use Git Bash, and both commands are the same. Two lines mean two programs called dbt.
 
 ## At work: an older project
 

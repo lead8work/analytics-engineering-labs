@@ -11,10 +11,10 @@ dbt-snowflake==1.11.6
 
 $ uv venv --python 3.12 ~/dbt-1.11
 
-$ uv pip install --python ~/dbt-1.11/bin/python -r requirements.txt
+$ uv pip install --python ~/dbt-1.11 -r requirements.txt
 ```
 
-uv is the free tool from lesson 1.7 (docs.astral.sh/uv). On Windows, use ~/dbt-1.11/Scripts/python.exe in place of ~/dbt-1.11/bin/python.
+uv is the free tool from lesson 1.7 (docs.astral.sh/uv). The same command works on a Mac and in Git Bash on Windows.
 
 ## The wrong one answers
 
@@ -24,7 +24,7 @@ $ dbt --version
 $ which dbt
 ```
 
-On Windows, ask with: where dbt
+which dbt shows the program that answers. On Windows, type it in Git Bash.
 
 ## Give it its own name
 
@@ -38,7 +38,21 @@ $ dbt1 --version | head -2
 $ dbt --version
 ```
 
-The file ~/.zshrc is for the normal Mac terminal. In Git Bash on Windows, use ~/.bashrc, and the program is ~/dbt-1.11/Scripts/dbt.exe. dbt 1.11 also tells you that a newer version exists. That's fine, we want this one on purpose.
+The file ~/.zshrc is for the normal Mac terminal. dbt 1.11 also tells you that a newer version exists. That's fine, we want this one on purpose.
+
+## The same on Windows
+
+```text
+$ echo "alias dbt1=~/dbt-1.11/Scripts/dbt" >> ~/.bashrc
+
+$ source ~/.bashrc
+
+$ dbt1 --version | head -2
+
+$ dbt --version
+```
+
+Git Bash only. PowerShell doesn't know source, and it makes a folder that is really called ~.
 
 ## One mistake, two answers
 
