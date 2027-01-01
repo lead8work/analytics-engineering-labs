@@ -45,6 +45,14 @@ $ dbt ls --select "tag:daily, stg_products+" --resource-type model
 
 dbt 1.11 warns that 'tag:daily,' doesn't match anything, and then it takes only the second part.
 
+## Leave something out
+
+```text
+$ dbt ls --select stg_orders+ --exclude fct_orders --resource-type model
+```
+
+Write --exclude fct_orders+ to leave out the table and everything after it.
+
 ## An old habit
 
 ```text
