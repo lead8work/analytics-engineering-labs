@@ -1,8 +1,10 @@
 -- Northwind Bikes, a made-up bike shop. No real people.
--- In Snowflake, run these three lines first:
--- use role bikes_loader;
--- use warehouse dbt_wh;
--- use database northwind_bikes;
+-- Run 1-snowflake-roles.sql first. Then open this file in Snowflake and choose Run all (lesson 0.2).
+-- You can run it again at any time. Every table is made new, so no row is there twice.
+use role bikes_loader;
+use warehouse dbt_wh;
+use database northwind_bikes;
+
 create schema if not exists raw;
 
 create or replace table raw.customers (customer_id int, customer_name varchar, email varchar, country_code varchar);
@@ -191,3 +193,6 @@ insert into raw.returns values
   (2, 18, 'too small'),
   (3, 27, 'damaged'),
   (4, 36, 'wrong colour');
+
+-- the shop's 40 orders
+select count(*) as orders from raw.orders;

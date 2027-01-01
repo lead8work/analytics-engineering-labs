@@ -1,0 +1,14 @@
+# Copy this into the file profiles.yml in the .dbt folder of your home folder, and change two lines:
+# account (Snowflake shows it in your account details) and private_key_path (the full path to your key).
+northwind_bikes:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: myorg-myaccount
+      user: BIKES_DBT
+      role: BIKES_BUILDER
+      warehouse: DBT_WH
+      database: NORTHWIND_BIKES
+      schema: dbt_student
+      private_key_path: /full/path/to/.dbt/dbt_key.p8

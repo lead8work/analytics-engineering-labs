@@ -37,7 +37,7 @@ The variable stands in vars:, a new part at the end of dbt_project.yml.
 $ dbt show --select rpt_sales_by_month --vars "first_day: 2026-09-01"
 ```
 
-This command works the same in PowerShell on Windows.
+dbt show runs your SQL in Snowflake and prints the rows. It saves nothing. dbt build changes the real table. This command works the same in PowerShell on Windows.
 
 ## A name that doesn't exist
 
