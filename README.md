@@ -23,6 +23,17 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 - [Lesson 2.2: Sources in real life: odd names, missing tables](lessons/2.2/README.md)
 - [Lesson 2.3: Staging, intermediate, marts: a clean layout](lessons/2.3/README.md)
 - [Lesson 2.4: Marts that stay clean, and loops that break the chain](lessons/2.4/README.md)
+- [Lesson 2.5: View, table, ephemeral: time and cost, measured](lessons/2.5/README.md)
+- [Lesson 2.6: Snowflake's own kinds: transient and dynamic tables](lessons/2.6/README.md)
+- [Lesson 2.7: Settings that win and settings that lose](lessons/2.7/README.md)
+- [Lesson 2.8: Schemas and names: where your tables land](lessons/2.8/README.md)
+- [Lesson 2.9: build, run, test, show, seed](lessons/2.9/README.md)
+- [Lesson 2.10: Seeds and full refresh](lessons/2.10/README.md)
+- [Lesson 2.11: Pick what runs: select, tags, plus signs](lessons/2.11/README.md)
+- [Lesson 2.12: Jinja and macros without the headache](lessons/2.12/README.md)
+- [Lesson 2.13: Variables and loops](lessons/2.13/README.md)
+- [Lesson 2.14: Packages: use other people's work safely](lessons/2.14/README.md)
+- [Lesson 2.15: Packages from Git and from your own disk](lessons/2.15/README.md), with [a lab](labs/2.15-our-macros/README.md)
 - [Lesson 3.5: Check your code with no rows](lessons/3.5/README.md), with [a lab](labs/3.5-empty/README.md)
 
 Unofficial. Not made or approved by dbt Labs or Snowflake.
