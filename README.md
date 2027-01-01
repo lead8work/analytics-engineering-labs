@@ -21,6 +21,8 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 - [Lesson 1.9: dbt on your computer, or in the cloud?](lessons/1.9/README.md)
 - [Lesson 2.1: source and ref: how dbt knows the order](lessons/2.1/README.md)
 - [Lesson 2.2: Sources in real life: odd names, missing tables](lessons/2.2/README.md)
+- [Lesson 2.3: Staging, intermediate, marts: a clean layout](lessons/2.3/README.md)
+- [Lesson 2.4: Marts that stay clean, and loops that break the chain](lessons/2.4/README.md)
 - [Lesson 3.5: Check your code with no rows](lessons/3.5/README.md), with [a lab](labs/3.5-empty/README.md)
 
 Unofficial. Not made or approved by dbt Labs or Snowflake.

@@ -7,9 +7,9 @@ create schema if not exists northwind_bikes.partner;
 
 create or replace table northwind_bikes.partner.rpr_tkt_v2_final (repair_id int, order_id int, repaired_on date, cost int);
 insert into northwind_bikes.partner.rpr_tkt_v2_final values
-  (1, 4, '2026-03-02', 45),
-  (2, 11, '2026-03-09', 120),
-  (3, 23, '2026-04-17', 30);
+  (1, 4, '2026-10-05', 45),
+  (2, 11, '2026-11-02', 120),
+  (3, 23, '2026-12-04', 30);
 
 -- the quotes keep the big letter inside this name
 create or replace table northwind_bikes.partner."bikeReviews" (review_id int, order_id int, stars int);
