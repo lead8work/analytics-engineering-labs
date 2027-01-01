@@ -16,6 +16,7 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 - [Lesson 1.4: Connect dbt to Snowflake with a key](lessons/1.4/README.md)
 - [Lesson 1.5: Git: save your work so you can go back](lessons/1.5/README.md)
 - [Lesson 1.6: Your first model, built and checked](lessons/1.6/README.md)
+- [Lesson 1.7: dbt 1.11, dbt 2, Fusion: which is which](lessons/1.7/README.md)
 - [Lesson 3.5: Check your code with no rows](lessons/3.5/README.md), with [a lab](labs/3.5-empty/README.md)
 
 Unofficial. Not made or approved by dbt Labs or Snowflake.
