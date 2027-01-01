@@ -15,9 +15,9 @@ Open each file here on GitHub, copy it, paste it into an empty SQL file in Snowf
 | [1-snowflake-roles.sql](1-snowflake-roles.sql) | A small warehouse with a cost limit, one database, three roles | 0.2, explained in 1.3 |
 | [2-raw-data.sql](2-raw-data.sql) | The shop's six raw tables, with 40 orders | 0.2 |
 | [3-snowflake-grants.sql](3-snowflake-grants.sql) | dbt's role may read the raw tables, and can't change them | 0.2, explained in 1.3 |
-| [6-check.sql](6-check.sql) | Counts every table and says OK, or what to do | 0.2 |
+| [check.sql](check.sql) | Counts every table and says OK, or what to do | 0.2 |
 
-`6-check.sql` says that the schema RAW does not exist? Then file 2 or file 3 hasn't run yet.
+`check.sql` says that the schema RAW does not exist? Then file 2 or file 3 hasn't run yet.
 
 ## 3. Connect dbt (lesson 1.4)
 
@@ -31,7 +31,7 @@ chmod 600 dbt_key.p8
 grep -v KEY dbt_key.pub | tr -d '\n'; echo
 ```
 
-The last command prints the public half of the key. Paste it into [5-dbt-user.sql](5-dbt-user.sql), and run that file in Snowflake. Never share `dbt_key.p8`, and never put it into Git.
+The last command prints the public half of the key. Paste it into [dbt-user.sql](dbt-user.sql), and run that file in Snowflake. Never share `dbt_key.p8`, and never put it into Git.
 
 Then copy [profiles-example.yml](profiles-example.yml) into the file `profiles.yml` in the same `.dbt` folder, and change the account and the path to your key.
 
@@ -51,4 +51,4 @@ dbt build
 | File | When |
 |---|---|
 | [4-partner-tables.sql](4-partner-tables.sql) | Before lesson 2.2: two tables with odd names |
-| [9-start-over.sql](9-start-over.sql) | Only if you want to begin again. It deletes the whole shop from Snowflake |
+| [start-over.sql](start-over.sql) | Only if you want to begin again. It deletes the whole shop from Snowflake |
