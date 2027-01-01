@@ -1,0 +1,12 @@
+name: Linux test
+on: {push: {branches: [windows-test]}}
+permissions: {contents: read}
+env: {DBT_SEND_ANONYMOUS_USAGE_STATS: "false"}
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - {name: VS Code, run: "curl -sL 'https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64' -o /tmp/code.deb && sudo apt-get install -y -qq /tmp/code.deb xvfb > /dev/null"}
+      - {name: Commands, run: bash windows-test/linux.sh}
