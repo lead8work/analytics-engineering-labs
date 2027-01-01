@@ -1,4 +1,4 @@
--- Run once in a Snowflake worksheet (lesson 1.2). Three jobs, three roles: load, build, read.
+-- Run once in a Snowflake worksheet (lesson 1.3). Three jobs, three roles: load, build, read.
 use role accountadmin;
 
 -- a small computer for dbt, and a brake on its cost
