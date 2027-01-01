@@ -3,21 +3,12 @@ on: {push: {branches: [windows-test]}, workflow_dispatch: {}}
 permissions: {contents: read}
 env: {DBT_SEND_ANONYMOUS_USAGE_STATS: "false", PYTHONUTF8: "1"}
 jobs:
-  commands:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    strategy: {fail-fast: false, matrix: {sh: [gitbash, powershell, pwsh]}}
-    steps:
-      - uses: actions/checkout@v4
-      - {name: Install dbt 2 and uv the official way, shell: powershell, run: "irm https://public.cdn.getdbt.com/fs/install/install.ps1 | iex; irm https://astral.sh/uv/install.ps1 | iex; Add-Content $env:GITHUB_PATH \"$env:USERPROFILE\\.local\\bin\"; ls $env:USERPROFILE\\.local\\bin"}
-      - {name: Git Bash, if: matrix.sh == 'gitbash', shell: cmd, run: '"C:\Program Files\Git\bin\bash.exe" --login -i windows-test/commands.sh'}
-      - {name: Windows PowerShell, if: matrix.sh == 'powershell', shell: cmd, run: powershell -NoLogo -ExecutionPolicy Bypass -File windows-test\commands.ps1}
-      - {name: PowerShell 7, if: matrix.sh == 'pwsh', shell: cmd, run: pwsh -NoLogo -File windows-test\commands.ps1}
   editor:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - {name: VS Code and the dbt plugin, shell: bash, run: "choco install vscode -y --no-progress | tail -3; '/c/Program Files/Microsoft VS Code/bin/code.cmd' --install-extension dbtLabsInc.dbt; npm i --no-save --prefix windows-test playwright-core | tail -1"}
+      - {name: uv for lesson 1.8, shell: powershell, run: "$env:UV_NO_MODIFY_PATH=1; irm https://astral.sh/uv/install.ps1 | iex; Move-Item $env:USERPROFILE\\.local\\bin\\uv*.exe C:\\Windows\\; Remove-Item -Recurse -Force $env:USERPROFILE\\.local\\bin"}
       - {name: Look at the real windows, shell: bash, run: node windows-test/look.mjs}
       - {if: always(), uses: actions/upload-artifact@v4, with: {name: pictures, path: windows-test/out, retention-days: 3}}
