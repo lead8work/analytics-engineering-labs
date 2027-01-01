@@ -1,3 +1,9 @@
 target/
 dbt_packages/
 logs/
+dbt_internal_packages/
+
+# logins and keys never go to Git
+profiles.yml
+*.p8
+*.pub
