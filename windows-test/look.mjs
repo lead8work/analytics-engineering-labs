@@ -1,0 +1,13 @@
+// Opens the real VS Code for Windows, picks Git Bash as its terminal, and takes a picture of every step.
+import {spawn} from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path'; import {createRequire} from 'module';
+const {chromium}=createRequire(path.resolve('windows-test')+'/')('playwright-core'),O='windows-test/out/',sleep=ms=>new Promise(r=>setTimeout(r,ms)); fs.mkdirSync(O,{recursive:true});
+const U=path.join(os.tmpdir(),'vsc'); fs.mkdirSync(U+'/User',{recursive:true}); fs.writeFileSync(U+'/User/settings.json',JSON.stringify({'workbench.startupEditor':'none','workbench.colorTheme':'Light Modern','workbench.secondarySideBar.defaultVisibility':'hidden','chat.disableAIFeatures':true,'telemetry.telemetryLevel':'off','update.mode':'none','security.workspace.trust.enabled':false,'terminal.integrated.gpuAcceleration':'off','terminal.integrated.shellIntegration.enabled':false}));
+spawn('C:/Program Files/Microsoft VS Code/Code.exe',['--remote-debugging-port=9340','--user-data-dir='+U,path.resolve('.')],{detached:true,stdio:'ignore'}).unref();
+let b; for(let i=0;i<60&&!b;i++){await sleep(1000);b=await chromium.connectOverCDP('http://127.0.0.1:9340').catch(()=>null)} if(!b)throw Error('no VS Code'); await sleep(6000);
+const p=b.contexts()[0].pages().find(p=>/workbench/.test(p.url())),c=await p.context().newCDPSession(p); await c.send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1.5,mobile:false}); await c.send('Emulation.setFocusEmulationEnabled',{enabled:true});
+let n=0; const shot=async t=>{await p.screenshot({path:`${O}${String(++n).padStart(2,'0')}-${t}.png`});console.log(t,'\n'+await p.evaluate(()=>[...document.querySelectorAll('.xterm-rows>div')].map(e=>e.textContent).filter(s=>s.trim()).join('\n')))},K=k=>p.keyboard.press(k);
+const cmd=async t=>{await K('F1');await sleep(600);await p.keyboard.type(t);await sleep(900)},line=async t=>{await p.keyboard.type(t,{delay:25});await K('Enter');await sleep(4000)};
+await sleep(2000);await shot('open'); await K('Control+Backquote');await sleep(6000);await shot('normal-terminal');
+await cmd('Terminal: Select Default Profile');await shot('command');await K('Enter');await sleep(1500);await shot('choices');await p.keyboard.type('Git Bash');await sleep(800);await shot('git-bash');await K('Enter');await sleep(1500);
+await cmd('Terminal: Kill All Terminals');await K('Enter');await sleep(1500);await K('Control+Backquote');await sleep(6000);await shot('bash-terminal');
+await line('dbt --version');await line('which -a dbt');await shot('bash-dbt');process.exit(0)
