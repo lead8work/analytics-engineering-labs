@@ -12,7 +12,7 @@ Copy the three files from `start/models/marts` into your own `models/marts` fold
 2. Run `dbt run --select fct_deliveries --empty`. Read the error, and fix the column name.
 3. Run `dbt build --select fct_deliveries --empty`. Everything passes. Is the model right?
 4. Run `dbt build --select fct_deliveries`, now without the flag. One test fails. Find out which orders cause it, and fix the model. The table should hold delivered orders only.
-5. Run `dbt run --select rpt_returns --empty`, then `dbt show --select rpt_returns`. The flag should give the model no rows to read, so why does it show some? Find the reason and fix it.
+5. Run `dbt run --select rpt_returns --empty`, then `dbt show --inline "select * from {{ ref('rpt_returns') }}"`. This reads the table that dbt built. The flag should give the model no rows to read, so why does it show some? Find the reason and fix it.
 6. Run `dbt run --select stg_orders --empty`, then `dbt show --inline "select count(*) as n from {{ ref('stg_orders') }}"`. Look at the number. What would somebody else see who reads this view now? Put it right.
 7. Only if you installed dbt 1.11: run `dbt seed --empty` there, and then on dbt 2.
 
