@@ -40,7 +40,7 @@ $ uv pip compile requirements.txt --python-version 3.12 --no-annotate --exclude-
 $ uv pip compile requirements.txt --python-version 3.12 --no-annotate | grep dbt-
 ```
 
-To try it, install uv first (docs.astral.sh/uv). The command only answers, it installs nothing. Your numbers for today will be newer than ours.
+To try it, install uv first (docs.astral.sh/uv). The command only answers, it installs nothing. Your numbers for today will be newer than ours. If uv warns about secure-local-storage, go on: the versions it lists are still right.
 
 ## From February 2, 2027
 
