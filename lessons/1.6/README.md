@@ -88,7 +88,7 @@ northwind_bikes:
       private_key_path: /full/path/to/.dbt/dbt_key.p8
 ```
 
-target: dev is what dbt uses when you say nothing. Use your own account and the full path to your key.
+This file isn't in the project. It's in the .dbt folder in your home folder: in VS Code, choose File, then Add Folder to Workspace, to see it on the left. target: dev is what dbt uses when you say nothing. Use your own account and the full path to your key.
 
 ## The same model, in production
 
