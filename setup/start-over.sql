@@ -1,5 +1,5 @@
 -- STOP: this deletes the whole bike shop from Snowflake, with every table that dbt made.
--- Your files on your computer stay. Use it only if you want to begin again with file 1.
+-- It also removes dbt's login. To begin again: files 1, 2 and 3, and after lesson 1.4 also dbt-user.sql. Your files on your computer stay.
 use role accountadmin;
 drop database if exists northwind_bikes;
 drop user if exists bikes_dbt;

@@ -8,7 +8,7 @@ Go to https://signup.snowflake.com/. You need an email address, and no credit ca
 
 ## 2. Build the shop and load the data
 
-Open each file here on GitHub, copy it, paste it into an empty SQL file in Snowflake, and choose **Run all** (not only Run). Keep this order.
+On the first page of this project, click on **Code**, then **Download ZIP**, and open the ZIP. In Snowflake, go to **Projects**, then **Workspaces**. Click on **Add new**, then **Upload files**, and take the files from the `setup` folder. Open each one and choose **Run all**, in the small menu next to the blue button. The blue button alone runs only one command. Keep this order.
 
 | File | What it does | Lesson |
 |---|---|---|
@@ -51,4 +51,4 @@ dbt build
 | File | When |
 |---|---|
 | [4-partner-tables.sql](4-partner-tables.sql) | Before lesson 2.2: two tables with odd names |
-| [start-over.sql](start-over.sql) | Only if you want to begin again. It deletes the whole shop from Snowflake |
+| [start-over.sql](start-over.sql) | Only if you want to begin again. It deletes the whole shop from Snowflake, and dbt's login too. Then run files 1, 2, 3 and dbt-user.sql again |
