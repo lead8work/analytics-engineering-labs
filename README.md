@@ -8,7 +8,7 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 
 ## Code by lesson
 
-- [Lesson 0.3: Your free Snowflake account and the shop's data](lessons/0.3/README.md)
+- [Lesson 0.4: Your free Snowflake account and the shop's data](lessons/0.4/README.md)
 - [Lesson 1.1: Set up VS Code for dbt](lessons/1.1/README.md)
 - [Lesson 1.2: What dbt does, on one real report](lessons/1.2/README.md)
 - [Lesson 1.3: Safe Snowflake roles from day one](lessons/1.3/README.md)

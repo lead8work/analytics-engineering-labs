@@ -1,6 +1,6 @@
 # Set up the bike shop in your own Snowflake
 
-Everything you need is in this folder. You run it once. Lesson 0.3 shows it on screen.
+Everything you need is in this folder. You run it once. Lesson 0.4 shows it on screen.
 
 ## 1. Open a free Snowflake account
 
@@ -12,10 +12,10 @@ On the first page of this project, click on **Code**, then **Download ZIP**, and
 
 | File | What it does | Lesson |
 |---|---|---|
-| [1-snowflake-roles.sql](1-snowflake-roles.sql) | A small warehouse with a cost limit, one database, three roles | 0.3, explained in 1.3 |
-| [2-raw-data.sql](2-raw-data.sql) | The shop's six raw tables, with 40 orders | 0.3 |
-| [3-snowflake-grants.sql](3-snowflake-grants.sql) | dbt's role may read the raw tables, and can't change them | 0.3, explained in 1.3 |
-| [check.sql](check.sql) | Counts every table and says OK, or what to do | 0.3 |
+| [1-snowflake-roles.sql](1-snowflake-roles.sql) | A small warehouse with a cost limit, one database, three roles | 0.4, explained in 1.3 |
+| [2-raw-data.sql](2-raw-data.sql) | The shop's six raw tables, with 40 orders | 0.4 |
+| [3-snowflake-grants.sql](3-snowflake-grants.sql) | dbt's role may read the raw tables, and can't change them | 0.4, explained in 1.3 |
+| [check.sql](check.sql) | Counts every table and says OK, or what to do | 0.4 |
 
 `check.sql` says that the schema RAW does not exist? Then file 2 or file 3 hasn't run yet.
 

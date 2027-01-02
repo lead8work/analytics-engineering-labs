@@ -1,5 +1,5 @@
 -- Northwind Bikes, a made-up bike shop. No real people.
--- Run 1-snowflake-roles.sql first. Then open this file in Snowflake and choose Run all (lesson 0.3).
+-- Run 1-snowflake-roles.sql first. Then open this file in Snowflake and choose Run all (lesson 0.4).
 -- You can run it again at any time. Every table is made new, so no row is there twice.
 use role bikes_loader;
 use warehouse dbt_wh;
