@@ -1,4 +1,4 @@
--- Is everything there? Run it after files 1, 2 and 3 (lesson 0.2).
+-- Is everything there? Run it after files 1, 2 and 3 (lesson 0.3).
 -- It asks as the builder, the role that dbt uses. So it checks the data and the rights together.
 use role bikes_builder;
 use secondary roles none;

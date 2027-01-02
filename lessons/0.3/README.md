@@ -1,4 +1,4 @@
-# Lesson 0.2: Your free Snowflake account and the shop's data
+# Lesson 0.3: Your free Snowflake account and the shop's data
 
 Do this once, before lesson 1.1. You open a free Snowflake account and run three files. Then you have the same bike shop that you see in the videos. Every file is in the [setup folder](../../setup/README.md).
 
