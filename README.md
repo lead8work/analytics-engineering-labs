@@ -33,6 +33,12 @@ Each folder in `labs` belongs to one lesson: what to do, the files to start with
 - [Lesson 2.13: Variables and loops](lessons/2.13/README.md)
 - [Lesson 2.14: Packages: use other people's work safely](lessons/2.14/README.md)
 - [Lesson 2.15: Packages from Git and from your own disk](lessons/2.15/README.md), with [a lab](labs/2.15-our-macros/README.md)
+- [Lesson 3.1: The four built-in tests, in today's format](lessons/3.1/README.md)
+- [Lesson 3.2: Your own tests: one-off and reusable](lessons/3.2/README.md)
+- [Lesson 3.3: Warn or stop? Limits and saved failures](lessons/3.3/README.md)
+- [Lesson 3.4: Which tests run? The hidden rule](lessons/3.4/README.md)
 - [Lesson 3.5: Check your code with no rows](lessons/3.5/README.md), with [a lab](labs/3.5-empty/README.md)
+- [Lesson 3.6: Unit tests: check the logic](lessons/3.6/README.md)
+- [Lesson 3.7: Freshness: how old is the data?](lessons/3.7/README.md)
 
 Unofficial. Not made or approved by dbt Labs or Snowflake.

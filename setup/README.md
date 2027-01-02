@@ -51,4 +51,10 @@ dbt build
 | File | When |
 |---|---|
 | [4-partner-tables.sql](4-partner-tables.sql) | Before lesson 2.2: two tables with odd names |
+| [5-split-payment.sql](5-split-payment.sql) | Before lesson 3.1: one order is paid in two parts |
+| [6-typing-mistake.sql](6-typing-mistake.sql) | Before lessons 3.2 and 3.3, after file 5: the gift card is typed in wrong, 40 instead of 400 |
+| [7-unknown-customer.sql](7-unknown-customer.sql) | Before lesson 3.4: an order from a customer who doesn't exist |
+| [8-late-load.sql](8-late-load.sql) | Before lesson 3.7: the orders are 30 hours late. Run it on the day you take the lesson |
 | [start-over.sql](start-over.sql) | Only if you want to begin again. It deletes the whole shop from Snowflake, and dbt's login too. Then run files 1, 2, 3 and dbt-user.sql again |
+
+Files 5 to 8 each put one problem into the raw data. After lessons 3.3, 3.4 and 3.7, run [2-raw-data.sql](2-raw-data.sql) again, and the data is clean.
